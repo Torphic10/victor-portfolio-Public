@@ -1,0 +1,28 @@
+# Victor Achile — Web Apps & Software Solutions
+
+> Victor Achile builds web apps and software solutions — platforms, dashboards, portals and products people actually use — for businesses, startups and organisations anywhere. BUILD. AUTOMATE. SCALE.
+
+## Who he is
+Victor Achile (Achile O. Victor) is a web app developer and software solutions builder working remotely worldwide. Over five years building software. Stack: React, Next.js, TypeScript, Supabase, PostgreSQL, WordPress/Elementor, payments, WhatsApp integration, AI tools.
+
+## Products built (11)
+- Nexorach School Management System — multi-school system: admissions, results + PIN checker, fees/payments, attendance, CBT, role portals. Live demo: https://schoolmanagementsystemabuja.ai.studio/
+- LabPro — laboratory management system: patients, lab orders, sample tracking, finance, test catalogue. Live: https://lapprofransoniclab.ai.studio/
+- Fashion Booking Software — private booking/management system (React, PostgreSQL)
+- Kadavest — investment platform: https://kadavest.com/
+- Taskonda — writer publishing and rewards platform: https://taskonda.com
+- Sage Impact Foundation — NGO website with donate/volunteer flows: https://sageimpact.org/
+- Royalnews — news platform: https://royalnews.com.ng/
+- Sportikedia — sports predictions/trivia fan platform: https://sportikedia.com
+- Mypadi — verified social discovery: https://namypadi.com
+- Superstory — story publishing platform: https://gistako.com
+- NaijaFanBase — football fan community (in progress)
+
+## Services
+Custom web apps, platforms & marketplaces, dashboards & portals, business automation (bookings, payments, reminders, follow-ups, reports).
+
+## Contact / hire
+Free 20-minute software audit on WhatsApp: send "GROWTH" to +234 704 072 0482 (https://wa.me/2347040720482?text=GROWTH). Email: Victorachile57@gmail.com. GitHub: https://github.com/Torphic10. LinkedIn: https://www.linkedin.com/in/victor-achile-32b3b71a0
+
+## Site
+https://victor-portfolio-btz.pages.dev/
