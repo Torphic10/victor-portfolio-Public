@@ -1,9 +1,9 @@
 # Victor Achile — Web Apps & Software Solutions
 
-> Victor Achile builds web apps and software solutions — platforms, dashboards, portals and products people actually use — for businesses, startups and organisations anywhere. BUILD. AUTOMATE. SCALE.
+> Victor Achile builds web apps and software solutions — platforms, dashboards, portals and operational software for real workflows — for businesses, startups and organisations anywhere. BUILD. AUTOMATE. SCALE.
 
 ## Who he is
-Victor Achile (Achile O. Victor) is a web app developer and software solutions builder working remotely worldwide. Over five years building software. Stack: React, Next.js, TypeScript, Supabase, PostgreSQL, WordPress/Elementor, payments, WhatsApp integration, AI tools.
+Victor Achile (Achile O. Victor) is a Nigeria-based (WAT) web app developer building operational software AI-assisted, also available for full-time remote web/WordPress/support roles. Excellence is not negotiable. Stack: React, Next.js, TypeScript, Supabase, PostgreSQL, WordPress/Elementor, payments, WhatsApp integration, AI tools.
 
 ## Products built (11)
 - Nexorach School Management System — multi-school system: admissions, results + PIN checker, fees/payments, attendance, CBT, role portals. Live demo: https://schoolmanagementsystemabuja.ai.studio/
@@ -22,7 +22,7 @@ Victor Achile (Achile O. Victor) is a web app developer and software solutions b
 Custom web apps, platforms & marketplaces, dashboards & portals, business automation (bookings, payments, reminders, follow-ups, reports).
 
 ## Contact / hire
-Free 20-minute software audit on WhatsApp: send "GROWTH" to +234 704 072 0482 (https://wa.me/2347040720482?text=GROWTH). Email: Victorachile57@gmail.com. GitHub: https://github.com/Torphic10. LinkedIn: https://www.linkedin.com/in/victor-achile-32b3b71a0
+Free 20-minute software audit on WhatsApp: message +234 704 072 0482 (https://wa.me/2347040720482?text=Hi%20Victor%2C%20I%20saw%20your%20portfolio.%20I%27m%20building%3A%20). Email: Victorachile57@gmail.com. GitHub: https://github.com/Torphic10. LinkedIn: https://www.linkedin.com/in/victor-achile-32b3b71a0
 
 ## Site
 https://victor-portfolio-btz.pages.dev/
@@ -63,3 +63,5 @@ https://victor-portfolio-btz.pages.dev/
 
 - CV download: https://victor-portfolio-btz.pages.dev/cv.html (Web App Developer CV + WordPress & Support CV)
 - GitHub: https://github.com/Torphic10
+
+- Hire page (employers): https://victor-portfolio-btz.pages.dev/hire.html — CV, GitHub, availability for full-time remote roles.
