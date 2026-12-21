@@ -24,7 +24,7 @@
 .cform .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
 </style>
 
-<style id="va-responsive">
+<style>
 /* VA responsive + hamburger (2026-12-21) */
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip;max-width:100%}
@@ -64,6 +64,27 @@ main{width:100%}
   .va-burger span{transition:none}
   header nav.va-panel.va-open{animation:none}
   html{scroll-behavior:auto}
+}
+
+/* VA desktop header fix (2026-12-21): cloned mobile CTAs must not show on desktop */
+@media(min-width:769px){
+  header nav a.va-cta{display:none!important}
+  header .wrap,header.site .wrap,.hbar{flex-wrap:nowrap;align-items:center}
+  .hbar{gap:20px;min-height:72px}
+  header .brand{flex:0 0 auto;white-space:nowrap}
+  header nav{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;margin-left:auto}
+  header nav a{white-space:nowrap;margin-left:0;padding:10px 11px}
+  .hcta{white-space:nowrap;flex:0 0 auto;padding:12px 20px;min-height:46px;font-size:.95rem}
+}
+@media(min-width:769px) and (max-width:1150px){
+  .hbar{gap:12px}
+  header nav a{padding:10px 7px;font-size:.9rem}
+  .hcta{padding:11px 15px;font-size:.9rem}
+  .wordmark .script{font-size:1.55rem}
+  header .brand>span:not(.tile):not(.wordmark){display:none}
+}
+@media(max-width:768px){
+  header nav a.va-cta{display:flex}
 }
 </style>
 </head><body><main>
