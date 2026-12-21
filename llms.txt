@@ -54,3 +54,9 @@ https://victor-portfolio-btz.pages.dev/
 - https://victor-portfolio-btz.pages.dev/projects/sportikedia.html
 - https://victor-portfolio-btz.pages.dev/projects/superstory.html
 - https://victor-portfolio-btz.pages.dev/projects/taskonda.html
+
+## Articles
+- https://victor-portfolio-btz.pages.dev/articles/
+- https://victor-portfolio-btz.pages.dev/articles/custom-software-cost-nigeria.html
+- https://victor-portfolio-btz.pages.dev/articles/business-automation-nigeria-smes.html
+- https://victor-portfolio-btz.pages.dev/articles/startup-idea-to-mvp.html
