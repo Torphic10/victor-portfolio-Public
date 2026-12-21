@@ -26,3 +26,31 @@ Free 20-minute software audit on WhatsApp: send "GROWTH" to +234 704 072 0482 (h
 
 ## Site
 https://victor-portfolio-btz.pages.dev/
+
+## Service pages
+- https://victor-portfolio-btz.pages.dev/services/ai-automation.html
+- https://victor-portfolio-btz.pages.dev/services/booking-systems.html
+- https://victor-portfolio-btz.pages.dev/services/business-automation.html
+- https://victor-portfolio-btz.pages.dev/services/business-dashboards.html
+- https://victor-portfolio-btz.pages.dev/services/custom-software-development.html
+- https://victor-portfolio-btz.pages.dev/services/customer-portals.html
+- https://victor-portfolio-btz.pages.dev/services/marketplace-development.html
+- https://victor-portfolio-btz.pages.dev/services/mvp-development.html
+- https://victor-portfolio-btz.pages.dev/services/payment-integration.html
+- https://victor-portfolio-btz.pages.dev/services/remote-software-developer.html
+- https://victor-portfolio-btz.pages.dev/services/saas-development.html
+- https://victor-portfolio-btz.pages.dev/services/school-management-software.html
+- https://victor-portfolio-btz.pages.dev/services/web-application-development.html
+
+## Case studies
+- https://victor-portfolio-btz.pages.dev/projects/fashion-booking.html
+- https://victor-portfolio-btz.pages.dev/projects/kadavest.html
+- https://victor-portfolio-btz.pages.dev/projects/labpro.html
+- https://victor-portfolio-btz.pages.dev/projects/mypadi.html
+- https://victor-portfolio-btz.pages.dev/projects/naijafanbase.html
+- https://victor-portfolio-btz.pages.dev/projects/nexorach-school-management.html
+- https://victor-portfolio-btz.pages.dev/projects/royalnews.html
+- https://victor-portfolio-btz.pages.dev/projects/sage-impact-foundation.html
+- https://victor-portfolio-btz.pages.dev/projects/sportikedia.html
+- https://victor-portfolio-btz.pages.dev/projects/superstory.html
+- https://victor-portfolio-btz.pages.dev/projects/taskonda.html
