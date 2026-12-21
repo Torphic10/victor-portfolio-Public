@@ -36,7 +36,7 @@
         "@type": "Person",
         "name": "Victor Achile",
         "url": "https://victor-portfolio-btz.pages.dev/",
-        "jobTitle": "Web App Builder / Custom Software Developer / Business Automation Specialist"
+        "jobTitle": "Web App Builder / Custom Software Developer / Web App Developer"
       },
       "genre": "Healthcare — medical laboratories",
       "applicationCategory": "BusinessApplication",
@@ -198,8 +198,8 @@ main{width:100%}
   <section class="hero">
     <p class="eyebrow">Case study · Healthcare — medical laboratories</p>
     <h1>LabPro</h1>
-    <p class="lede">Laboratory management software: patients, lab orders, sample tracking, test catalogue and finance in one dashboard.</p>
-    <div class="pills"><span class="pill status">Live demo available</span><span class="pill">Healthcare — medical laboratories</span><span class="pill">Built by Victor Achile</span></div>
+    <p class="lede">Laboratory management software as a live demo dashboard (demo mode): patients, lab orders, sample tracking, test catalogue, finance and metrics/charts in one place, built with React and TypeScript.</p>
+    <div class="pills"><span class="pill status">Live demo — demo mode</span><span class="pill">Healthcare — medical laboratories</span><span class="pill">Built by Victor Achile</span></div>
     <div class="hero-cta">
       <a class="btn gold" href="https://lapprofransoniclab.ai.studio/" rel="noopener" target="_blank">Visit live product ↗</a>
       <a class="btn" href="https://wa.me/2347040720482?text=Hi%20Victor%2C%20I%20saw%20your%20portfolio.%20I%27m%20building%3A%20" rel="noopener" target="_blank">Get a free 20-min WhatsApp audit</a>
@@ -207,9 +207,9 @@ main{width:100%}
     </div>
     <div class="facts">
       <div class="fact"><p class="k">Industry</p><p class="v">Healthcare — medical laboratories</p></div>
-      <div class="fact"><p class="k">Status</p><p class="v">Live demo available</p></div>
+      <div class="fact"><p class="k">Status</p><p class="v">Live demo dashboard (demo mode)</p></div>
       <div class="fact"><p class="k">Live product</p><p class="v"><a href="https://lapprofransoniclab.ai.studio/" rel="noopener" target="_blank">lapprofransoniclab.ai.studio</a></p></div>
-      <div class="fact"><p class="k">Builder</p><p class="v">Victor Achile — Web App Builder &amp; Business Automation Specialist</p></div>
+      <div class="fact"><p class="k">Builder</p><p class="v">Victor Achile — Web App Builder &amp; Web App Developer</p></div>
     </div>
   </section>
 </div>
@@ -228,7 +228,8 @@ main{width:100%}
   <h2>What I <span class="accent">built</span></h2>
   <div class="prose">
         <p>LabPro replaces the register book with a single dashboard. Patients are registered once, lab orders are created against a defined test catalogue, and every sample is tracked from reception through analysis to result.</p>
-        <p>Because the catalogue carries the tests and their prices, billing is consistent, and the finance view shows what came in without anyone totalling receipts by hand. The interface is a React + TypeScript application, so screens stay fast and forms catch mistakes before they are saved.</p>
+        <p>Because the catalogue carries the tests and their prices, billing is consistent, and the finance view shows what came in without anyone totalling receipts by hand. Metrics and charts summarise the dashboard's activity. The interface is a React + TypeScript application, so the data models behind patients, orders and samples are typed rather than free-form.</p>
+        <p>Honest status: LabPro is presented as a live demo dashboard in demo mode. It is not claimed here as a production deployment in a working laboratory, and no outcomes, user numbers or security/compliance claims are made for it.</p>
   </div>
   <div class="grid">
         <article class="card"><h3>Patient records</h3><p>Register patients once and find them again in seconds instead of searching a register.</p></article>
@@ -237,6 +238,8 @@ main{width:100%}
         <article class="card"><h3>Test catalogue</h3><p>A defined list of tests the lab offers, keeping names and prices consistent on every order.</p></article>
         <article class="card"><h3>Finance view</h3><p>See laboratory income from orders in one place instead of reconciling paper receipts.</p></article>
         <article class="card"><h3>Dashboard overview</h3><p>The day&#x27;s work — orders, samples and money — visible at a glance when the lab opens.</p></article>
+        <article class="card"><h3>Metrics &amp; charts</h3><p>Dashboard metrics and charts summarising orders, samples and finance, instead of raw lists only.</p></article>
+        <article class="card"><h3>Demo mode</h3><p>The live dashboard runs in demo mode so the workflow can be explored end to end without presenting it as a production system.</p></article>
   </div>
 </div></section>
 
@@ -244,7 +247,7 @@ main{width:100%}
   <p class="eyebrow">Technology</p>
   <h2>Built <span class="accent">with</span></h2>
   <div class="prose"><p>The stack and building blocks behind LabPro — chosen for reliability and for how the product is actually used day to day.</p></div>
-  <div class="tags"><span>React</span><span>TypeScript</span><span>Dashboard UI</span><span>Patient &amp; order management</span><span>Finance reporting</span></div>
+  <div class="tags"><span>React</span><span>TypeScript</span><span>Dashboard UI</span><span>Patient &amp; order management</span><span>Sample tracking</span><span>Test catalogue</span><span>Finance</span><span>Metrics &amp; charts</span><span>Demo mode</span></div>
   <p class="eyebrow" style="margin-top:44px">Related services</p>
   <div class="links-row">
         <a href="/services/custom-software-development.html">Custom Web Apps →</a>
@@ -254,13 +257,38 @@ main{width:100%}
 </div></section>
 
 <section class="block"><div class="wrap">
+  <p class="eyebrow">Architecture &amp; workflow</p>
+  <h2>How the dashboard is <span class="accent">organised</span></h2>
+  <div class="prose">
+        <p>LabPro is a React + TypeScript dashboard built around the laboratory's core records: patients, lab orders, samples, the test catalogue and finance. An order belongs to a patient, is built from catalogue tests, and carries the sample whose progress is then tracked — so the finance and metrics views are summarising the same orders staff are working on, not a separate set of figures.</p>
+        <p>The intended workflow runs in the order work arrives: register the patient, create the lab order from the test catalogue, track the sample through the lab, then read the result of that work in the finance view and the metrics/charts on the dashboard.</p>
+  </div>
+  <div class="grid">
+        <article class="card"><span class="num">1</span><h3>Register the patient</h3><p>The patient record is created once and reused for every later order.</p></article>
+        <article class="card"><span class="num">2</span><h3>Create the lab order</h3><p>Tests are picked from the defined catalogue, keeping names and prices consistent.</p></article>
+        <article class="card"><span class="num">3</span><h3>Track the sample</h3><p>Each sample's progress through the lab is visible against its order.</p></article>
+        <article class="card"><span class="num">4</span><h3>Review finance &amp; metrics</h3><p>Finance, metrics and charts summarise the orders and samples already recorded.</p></article>
+  </div>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <p class="eyebrow">Design intent &amp; honest status</p>
+  <h2>What is demo, and what is <span class="accent">design intent</span></h2>
+  <div class="prose">
+        <p>What you can open today is a live demo dashboard in demo mode, covering patients, lab orders, sample tracking, the test catalogue, finance and metrics/charts in React/TypeScript. That is the claim — no production outcomes, laboratory adoption figures or security/compliance claims are made for LabPro on this page.</p>
+        <p>Role-based workflow — for example, different views for reception, laboratory staff and whoever handles finance — is described here only as design intent for how a production version would be organised. It is not claimed as enforced permissions or access control in the demo.</p>
+        <p>The trade-off in this build was to prove the daily workflow and dashboard first, in demo mode, before the separate decisions a real laboratory deployment would require.</p>
+  </div>
+</div></section>
+
+<section class="block alt"><div class="wrap">
   <p class="eyebrow">Process</p>
   <h2>How it came <span class="accent">together</span></h2>
   <div class="grid">
         <article class="card"><span class="num">1</span><h3>Walk the sample&#x27;s journey</h3><p>Follow one sample from reception to result and note every point where paper slows it down.</p></article>
         <article class="card"><span class="num">2</span><h3>Model patients, orders and samples</h3><p>Define the core records and how they connect before building any screens.</p></article>
         <article class="card"><span class="num">3</span><h3>Build the dashboard in React + TypeScript</h3><p>Typed data models catch errors early; the UI is organised around the lab&#x27;s daily tasks.</p></article>
-        <article class="card"><span class="num">4</span><h3>Demo with realistic data</h3><p>A live demo lets lab owners click through patients, orders and finance exactly as staff would use them.</p></article>
+        <article class="card"><span class="num">4</span><h3>Demo in demo mode</h3><p>The live demo dashboard, in demo mode, lets lab owners click through patients, orders, samples, catalogue, finance and metrics before any production decision.</p></article>
   </div>
 </div></section>
 
