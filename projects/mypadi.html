@@ -139,6 +139,49 @@ footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot-note{width:100%;border-top:1px solid #4A2C17;padding-top:18px;font-size:.9rem}
 @media(max-width:640px){nav.main a:not(.btn){display:none}.cta{padding:40px 24px}}
 </style>
+
+<style id="va-responsive">
+/* VA responsive + hamburger (2026-12-21) */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,svg{max-width:100%}
+img,video{height:auto}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+main{width:100%}
+.va-burger{display:none}
+@media(max-width:768px){
+  header .wrap,header.site .wrap,.hbar{flex-wrap:wrap;row-gap:0}
+  .va-burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;min-width:48px;margin-left:auto;padding:12px;background:#7A1E2B;border:2px solid #C9A227;border-radius:12px;cursor:pointer}
+  .va-burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:#F6EAD8;transition:transform .25s ease,opacity .2s ease}
+  .va-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .va-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .va-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .va-burger:focus-visible,header nav.va-panel a:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+  header nav.va-panel{display:none!important;width:100%;flex-basis:100%;flex-direction:column;align-items:stretch;gap:4px;padding:12px 0 16px}
+  header nav.va-panel.va-open{display:flex!important;animation:va-slide .25s ease}
+  header nav.va-panel a{display:flex;align-items:center;min-height:48px;padding:12px 14px;margin:0!important;font-size:1rem;border-radius:10px}
+  header nav.va-panel a.va-cta{background:#7A1E2B;color:#F6EAD8!important;justify-content:center;font-weight:700;border:1.5px solid #C9A227;margin-top:6px!important}
+  .hcta{display:none!important}
+  section{padding-block:clamp(36px,8vw,64px)}
+  h1{font-size:clamp(1.9rem,8vw,2.6rem)!important;line-height:1.12}
+  h2{font-size:clamp(1.45rem,6vw,2rem)!important;line-height:1.2}
+  body{font-size:16px}
+  .btn,a.btn,button{min-height:44px}
+  table{display:block;overflow-x:auto;max-width:100%}
+}
+@media(max-width:560px){
+  [class*="grid"],.cards,.features,.stats,.tiles{grid-template-columns:1fr!important}
+}
+@media(min-width:561px) and (max-width:900px){
+  [class*="grid"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@keyframes va-slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .va-burger span{transition:none}
+  header nav.va-panel.va-open{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -266,5 +309,45 @@ footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   </div>
   <p class="foot-note">© Victor Achile · BUILD. AUTOMATE. SCALE. · <a href="https://victor-portfolio-btz.pages.dev/">victor-portfolio-btz.pages.dev</a></p>
 </div></footer>
+
+<script id="va-nav-js">
+(function(){
+  var header=document.querySelector('header');
+  if(!header){
+    header=document.createElement('header');
+    header.innerHTML='<div class="wrap" style="display:flex;align-items:center;gap:16px;padding-block:14px"><a href="/" style="font-weight:800;color:#7A1E2B;text-decoration:none">VICTOR ACHILE <span style="color:#C9A227">\u00b7 BUILD. AUTOMATE. SCALE.</span></a><nav aria-label="Main"><a href="/">Home</a><a href="/#work">Work</a><a href="/hire.html">Hire me</a><a href="/cv.html">Download CV</a><a href="/articles/">Articles</a></nav></div>';
+    document.body.insertBefore(header,document.body.firstChild);
+  }
+  var nav=header.querySelector('nav');
+  if(!nav||header.querySelector('.va-burger'))return;
+  if(!nav.id)nav.id='va-main-nav';
+  nav.classList.add('va-panel');
+  // clone header CTAs (Free audit / Hire me) into panel for mobile
+  header.querySelectorAll('.hcta').forEach(function(a){
+    var c=a.cloneNode(true);c.classList.remove('hcta','btn','btn-dark','btn-line');
+    c.classList.add('va-cta');nav.appendChild(c);
+  });
+  if(!nav.querySelector('a[href="/hire.html"]')){
+    var h=document.createElement('a');h.href='/hire.html';h.textContent='Hire me';h.className='va-cta';nav.appendChild(h);
+  }
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='va-burger';
+  btn.setAttribute('aria-label','Open menu');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-controls',nav.id);
+  btn.innerHTML='<span></span><span></span><span></span>';
+  nav.parentNode.insertBefore(btn,nav);
+  function set(open){
+    nav.classList.toggle('va-open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  btn.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('va-open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(nav.classList.contains('va-open')&&!header.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('va-open')){set(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(window.innerWidth>768)set(false);});
+})();
+</script>
 </body>
 </html>

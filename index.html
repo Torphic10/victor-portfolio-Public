@@ -405,6 +405,49 @@ details p{margin:0;padding:0 26px 24px;color:var(--taupe)}
 {"@type":"Question","name":"Does Victor Achile work remotely with international clients?","acceptedAnswer":{"@type":"Answer","text":"Yes. Victor Achile works remotely with businesses, startups and organisations anywhere in the world."}}]}
 ]}
 </script>
+
+<style id="va-responsive">
+/* VA responsive + hamburger (2026-12-21) */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,svg{max-width:100%}
+img,video{height:auto}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+main{width:100%}
+.va-burger{display:none}
+@media(max-width:768px){
+  header .wrap,header.site .wrap,.hbar{flex-wrap:wrap;row-gap:0}
+  .va-burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;min-width:48px;margin-left:auto;padding:12px;background:#7A1E2B;border:2px solid #C9A227;border-radius:12px;cursor:pointer}
+  .va-burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:#F6EAD8;transition:transform .25s ease,opacity .2s ease}
+  .va-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .va-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .va-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .va-burger:focus-visible,header nav.va-panel a:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+  header nav.va-panel{display:none!important;width:100%;flex-basis:100%;flex-direction:column;align-items:stretch;gap:4px;padding:12px 0 16px}
+  header nav.va-panel.va-open{display:flex!important;animation:va-slide .25s ease}
+  header nav.va-panel a{display:flex;align-items:center;min-height:48px;padding:12px 14px;margin:0!important;font-size:1rem;border-radius:10px}
+  header nav.va-panel a.va-cta{background:#7A1E2B;color:#F6EAD8!important;justify-content:center;font-weight:700;border:1.5px solid #C9A227;margin-top:6px!important}
+  .hcta{display:none!important}
+  section{padding-block:clamp(36px,8vw,64px)}
+  h1{font-size:clamp(1.9rem,8vw,2.6rem)!important;line-height:1.12}
+  h2{font-size:clamp(1.45rem,6vw,2rem)!important;line-height:1.2}
+  body{font-size:16px}
+  .btn,a.btn,button{min-height:44px}
+  table{display:block;overflow-x:auto;max-width:100%}
+}
+@media(max-width:560px){
+  [class*="grid"],.cards,.features,.stats,.tiles{grid-template-columns:1fr!important}
+}
+@media(min-width:561px) and (max-width:900px){
+  [class*="grid"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@keyframes va-slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .va-burger span{transition:none}
+  header nav.va-panel.va-open{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -954,5 +997,45 @@ function onScroll(){
 window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 topBtn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
 </script>
-<nav id="seo-internal-links" aria-label="Services and case studies" style="max-width:1100px;margin:0 auto;padding:24px 20px;font-size:14px;line-height:2"><strong>Services:</strong> <a href="/services/ai-automation.html" style="color:inherit;text-decoration:underline">AI Automation</a> · <a href="/services/booking-systems.html" style="color:inherit;text-decoration:underline">Booking Systems</a> · <a href="/services/business-automation.html" style="color:inherit;text-decoration:underline">Business Automation</a> · <a href="/services/business-dashboards.html" style="color:inherit;text-decoration:underline">Business Dashboards</a> · <a href="/services/custom-software-development.html" style="color:inherit;text-decoration:underline">Custom Software Development</a> · <a href="/services/customer-portals.html" style="color:inherit;text-decoration:underline">Customer Portals</a> · <a href="/services/marketplace-development.html" style="color:inherit;text-decoration:underline">Marketplace Development</a> · <a href="/services/mvp-development.html" style="color:inherit;text-decoration:underline">MVP Development</a> · <a href="/services/payment-integration.html" style="color:inherit;text-decoration:underline">Payment Integration</a> · <a href="/services/remote-software-developer.html" style="color:inherit;text-decoration:underline">Remote Software Developer</a> · <a href="/services/saas-development.html" style="color:inherit;text-decoration:underline">SaaS Development</a> · <a href="/services/school-management-software.html" style="color:inherit;text-decoration:underline">School Management Software</a> · <a href="/services/web-application-development.html" style="color:inherit;text-decoration:underline">Web Application Development</a> · <br><strong>Case studies:</strong> <a href="/projects/fashion-booking.html" style="color:inherit;text-decoration:underline">Fashion Booking</a> · <a href="/projects/kadavest.html" style="color:inherit;text-decoration:underline">Kadavest</a> · <a href="/projects/labpro.html" style="color:inherit;text-decoration:underline">Labpro</a> · <a href="/projects/mypadi.html" style="color:inherit;text-decoration:underline">Mypadi</a> · <a href="/projects/naijafanbase.html" style="color:inherit;text-decoration:underline">Naijafanbase</a> · <a href="/projects/nexorach-school-management.html" style="color:inherit;text-decoration:underline">Nexorach School Management</a> · <a href="/projects/royalnews.html" style="color:inherit;text-decoration:underline">Royalnews</a> · <a href="/projects/sage-impact-foundation.html" style="color:inherit;text-decoration:underline">Sage Impact Foundation</a> · <a href="/projects/sportikedia.html" style="color:inherit;text-decoration:underline">Sportikedia</a> · <a href="/projects/superstory.html" style="color:inherit;text-decoration:underline">Superstory</a> · <a href="/projects/taskonda.html" style="color:inherit;text-decoration:underline">Taskonda</a> ·  · <br><strong>Articles:</strong> <a href="/articles/" style="color:inherit;text-decoration:underline">All articles</a> · <a href="/articles/custom-software-cost-nigeria.html" style="color:inherit;text-decoration:underline">Custom Software Cost in Nigeria</a> · <a href="/articles/business-automation-nigeria-smes.html" style="color:inherit;text-decoration:underline">Automating Business Operations</a> · <a href="/articles/startup-idea-to-mvp.html" style="color:inherit;text-decoration:underline">Startup Idea to MVP</a></nav></body>
+<nav id="seo-internal-links" aria-label="Services and case studies" style="max-width:1100px;margin:0 auto;padding:24px 20px;font-size:14px;line-height:2"><strong>Services:</strong> <a href="/services/ai-automation.html" style="color:inherit;text-decoration:underline">AI Automation</a> · <a href="/services/booking-systems.html" style="color:inherit;text-decoration:underline">Booking Systems</a> · <a href="/services/business-automation.html" style="color:inherit;text-decoration:underline">Business Automation</a> · <a href="/services/business-dashboards.html" style="color:inherit;text-decoration:underline">Business Dashboards</a> · <a href="/services/custom-software-development.html" style="color:inherit;text-decoration:underline">Custom Software Development</a> · <a href="/services/customer-portals.html" style="color:inherit;text-decoration:underline">Customer Portals</a> · <a href="/services/marketplace-development.html" style="color:inherit;text-decoration:underline">Marketplace Development</a> · <a href="/services/mvp-development.html" style="color:inherit;text-decoration:underline">MVP Development</a> · <a href="/services/payment-integration.html" style="color:inherit;text-decoration:underline">Payment Integration</a> · <a href="/services/remote-software-developer.html" style="color:inherit;text-decoration:underline">Remote Software Developer</a> · <a href="/services/saas-development.html" style="color:inherit;text-decoration:underline">SaaS Development</a> · <a href="/services/school-management-software.html" style="color:inherit;text-decoration:underline">School Management Software</a> · <a href="/services/web-application-development.html" style="color:inherit;text-decoration:underline">Web Application Development</a> · <br><strong>Case studies:</strong> <a href="/projects/fashion-booking.html" style="color:inherit;text-decoration:underline">Fashion Booking</a> · <a href="/projects/kadavest.html" style="color:inherit;text-decoration:underline">Kadavest</a> · <a href="/projects/labpro.html" style="color:inherit;text-decoration:underline">Labpro</a> · <a href="/projects/mypadi.html" style="color:inherit;text-decoration:underline">Mypadi</a> · <a href="/projects/naijafanbase.html" style="color:inherit;text-decoration:underline">Naijafanbase</a> · <a href="/projects/nexorach-school-management.html" style="color:inherit;text-decoration:underline">Nexorach School Management</a> · <a href="/projects/royalnews.html" style="color:inherit;text-decoration:underline">Royalnews</a> · <a href="/projects/sage-impact-foundation.html" style="color:inherit;text-decoration:underline">Sage Impact Foundation</a> · <a href="/projects/sportikedia.html" style="color:inherit;text-decoration:underline">Sportikedia</a> · <a href="/projects/superstory.html" style="color:inherit;text-decoration:underline">Superstory</a> · <a href="/projects/taskonda.html" style="color:inherit;text-decoration:underline">Taskonda</a> ·  · <br><strong>Articles:</strong> <a href="/articles/" style="color:inherit;text-decoration:underline">All articles</a> · <a href="/articles/custom-software-cost-nigeria.html" style="color:inherit;text-decoration:underline">Custom Software Cost in Nigeria</a> · <a href="/articles/business-automation-nigeria-smes.html" style="color:inherit;text-decoration:underline">Automating Business Operations</a> · <a href="/articles/startup-idea-to-mvp.html" style="color:inherit;text-decoration:underline">Startup Idea to MVP</a></nav>
+<script id="va-nav-js">
+(function(){
+  var header=document.querySelector('header');
+  if(!header){
+    header=document.createElement('header');
+    header.innerHTML='<div class="wrap" style="display:flex;align-items:center;gap:16px;padding-block:14px"><a href="/" style="font-weight:800;color:#7A1E2B;text-decoration:none">VICTOR ACHILE <span style="color:#C9A227">\u00b7 BUILD. AUTOMATE. SCALE.</span></a><nav aria-label="Main"><a href="/">Home</a><a href="/#work">Work</a><a href="/hire.html">Hire me</a><a href="/cv.html">Download CV</a><a href="/articles/">Articles</a></nav></div>';
+    document.body.insertBefore(header,document.body.firstChild);
+  }
+  var nav=header.querySelector('nav');
+  if(!nav||header.querySelector('.va-burger'))return;
+  if(!nav.id)nav.id='va-main-nav';
+  nav.classList.add('va-panel');
+  // clone header CTAs (Free audit / Hire me) into panel for mobile
+  header.querySelectorAll('.hcta').forEach(function(a){
+    var c=a.cloneNode(true);c.classList.remove('hcta','btn','btn-dark','btn-line');
+    c.classList.add('va-cta');nav.appendChild(c);
+  });
+  if(!nav.querySelector('a[href="/hire.html"]')){
+    var h=document.createElement('a');h.href='/hire.html';h.textContent='Hire me';h.className='va-cta';nav.appendChild(h);
+  }
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='va-burger';
+  btn.setAttribute('aria-label','Open menu');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-controls',nav.id);
+  btn.innerHTML='<span></span><span></span><span></span>';
+  nav.parentNode.insertBefore(btn,nav);
+  function set(open){
+    nav.classList.toggle('va-open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  btn.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('va-open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(nav.classList.contains('va-open')&&!header.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('va-open')){set(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(window.innerWidth>768)set(false);});
+})();
+</script>
+</body>
 </html>
