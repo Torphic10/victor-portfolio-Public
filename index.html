@@ -395,6 +395,17 @@ details p{margin:0;padding:0 26px 24px;color:var(--taupe)}
 .cform button:hover{background:#631624}.cform button:disabled{opacity:.6;cursor:wait}
 .cform .cstatus{margin:16px 0 0;font-weight:700}.cform .cstatus.ok{color:#1d6b3a}.cform .cstatus.err{color:#a11}
 .cform .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+.cform .cfallback{margin:18px 0 0;padding:18px;border:1.5px solid #c9a227;border-radius:16px;background:#fff8ec}
+.cform .cfallback[hidden]{display:none}
+.cform .cfallback p{margin:0 0 14px;color:#2a1509;line-height:1.6}
+.cform .cfallback .fbtns{display:flex;flex-wrap:wrap;gap:12px}
+.cform .cfallback a{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none}
+.cform .cfallback a.wa{background:#7a1e2b;color:#fff}
+.cform .cfallback a.wa:hover{background:#631624}
+.cform .cfallback a.mail{background:#fff;color:#7a1e2b;border:1.5px solid #7a1e2b}
+.cform .cfallback a:focus-visible{outline:3px solid rgba(201,162,39,.85);outline-offset:2px}
+@media(max-width:640px){.cform .cfallback a{width:100%;justify-content:center}}
+
 
 /* VA contact form clarity fix (2026-12-21) */
 .cform{background:#fffdf8;border:1.5px solid rgba(122,30,43,.55);box-shadow:0 18px 44px rgba(42,21,9,.12);max-width:820px;margin:32px auto;padding:32px}
@@ -997,25 +1008,82 @@ main{width:100%}
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <button type="submit">Send message →</button>
       <p class="cstatus" id="contact-status" role="status" aria-live="polite"></p>
+      <div class="cfallback" id="contact-fallback" hidden>
+        <p><strong>Your message is saved in these buttons</strong> — tap one and it opens prefilled, ready to send:</p>
+        <div class="fbtns">
+          <a class="wa" href="https://wa.me/2347040720482" target="_blank" rel="noopener">Send on WhatsApp →</a>
+          <a class="mail" href="mailto:Victorachile57@gmail.com">Send by email →</a>
+        </div>
+      </div>
     </form>
     <script>
-    (function(){var f=document.getElementById('contact-form');if(!f)return;
+    (function(){
+    /* ===== Form provider config — swap providers here only =====
+       Current: FormSubmit (no key). To switch to Web3Forms when the
+       access key arrives, set provider:'web3forms',
+       endpoint:'https://api.web3forms.com/submit', accessKey:'<key>'. */
+    var FORM_CONFIG={
+      provider:'formsubmit',
+      endpoint:'https://formsubmit.co/ajax/Victorachile57@gmail.com',
+      accessKey:'',
+      timeoutMs:8000,
+      email:'Victorachile57@gmail.com',
+      whatsapp:'2347040720482'
+    };
+    var f=document.getElementById('contact-form');if(!f)return;
+    var s=document.getElementById('contact-status');
+    var fb=document.getElementById('contact-fallback');
+    function field(n){return f.querySelector('[name="'+n+'"]');}
+    function showFallback(d){
+      var text='Hi Victor, I\u2019m '+d.name+' ('+d.email+').\nSubject: '+d.subject+'\n\n'+d.message;
+      fb.querySelector('.wa').href='https://wa.me/'+FORM_CONFIG.whatsapp+'?text='+encodeURIComponent(text);
+      fb.querySelector('.mail').href='mailto:'+FORM_CONFIG.email+'?subject='+encodeURIComponent('Portfolio enquiry: '+d.subject)+'&body='+encodeURIComponent(text);
+      fb.hidden=false;
+      s.className='cstatus err';
+      s.textContent='Could not send just now \u2014 no problem, your message is ready below. Send it in one tap so it still reaches me:';
+      fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
     f.addEventListener('submit',function(e){e.preventDefault();
-      var s=document.getElementById('contact-status');
-      var name=f.name.value.trim(),email=f.email.value.trim(),subj=f.subject.value,msg=f.message.value.trim();
-      if(!name||!email||!subj||!msg){s.className='cstatus err';s.textContent='Please fill in every field.';return;}
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){s.className='cstatus err';s.textContent='Please enter a valid email address.';return;}
-      if(f._honey.value){return;}
-      var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
-      fetch('https://formsubmit.co/ajax/Victorachile57@gmail.com',{method:'POST',
+      var d={name:field('name').value.trim(),email:field('email').value.trim(),
+             subject:field('subject').value,message:field('message').value.trim()};
+      if(!d.name||!d.email||!d.subject||!d.message){s.className='cstatus err';s.textContent='Please fill in every field.';return;}
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){s.className='cstatus err';s.textContent='Please enter a valid email address.';return;}
+      if(field('_honey').value){return;}
+      fb.hidden=true;
+      var btn=f.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Sending\u2026';
+      s.className='cstatus';s.textContent='Sending your message\u2026';
+      var payload;
+      if(FORM_CONFIG.provider==='web3forms'){
+        payload={access_key:FORM_CONFIG.accessKey,name:d.name,email:d.email,
+                 subject:'Portfolio enquiry: '+d.subject,message:d.message,botcheck:''};
+      }else{
+        payload={name:d.name,email:d.email,_subject:'Portfolio enquiry: '+d.subject,
+                 message:d.message,_template:'table'};
+      }
+      var ctrl=('AbortController' in window)?new AbortController():null;
+      var timer=ctrl?setTimeout(function(){ctrl.abort();},FORM_CONFIG.timeoutMs):null;
+      fetch(FORM_CONFIG.endpoint,{method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({name:name,email:email,_subject:'Portfolio enquiry: '+subj,message:msg,_template:'table'})})
-      .then(function(r){return r.json();})
-      .then(function(d){btn.disabled=false;btn.textContent='Send message →';
-        if(d.success==='true'||d.success===true){s.className='cstatus ok';s.textContent='Message sent — thank you. I reply within one business day.';f.reset();}
-        else{s.className='cstatus err';s.textContent='Could not send just now. Please email Victorachile57@gmail.com directly.';}})
-      .catch(function(){btn.disabled=false;btn.textContent='Send message →';
-        s.className='cstatus err';s.textContent='Could not send just now. Please email Victorachile57@gmail.com directly.';});
+        body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){
+        if(!r.ok){throw new Error('HTTP '+r.status);}
+        return r.json().catch(function(){return {};});
+      })
+      .then(function(res){
+        if(timer)clearTimeout(timer);
+        btn.disabled=false;btn.textContent='Send message \u2192';
+        if(res&&(res.success==='true'||res.success===true)){
+          fb.hidden=true;
+          s.className='cstatus ok';
+          s.textContent='Message sent \u2014 thank you. I reply within one business day.';
+          f.reset();
+        }else{showFallback(d);}
+      })
+      .catch(function(){
+        if(timer)clearTimeout(timer);
+        btn.disabled=false;btn.textContent='Send message \u2192';
+        showFallback(d);
+      });
     });})();
     </script>
     <div class="socials">
