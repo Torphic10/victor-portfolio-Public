@@ -60,3 +60,6 @@ https://victor-portfolio-btz.pages.dev/
 - https://victor-portfolio-btz.pages.dev/articles/custom-software-cost-nigeria.html
 - https://victor-portfolio-btz.pages.dev/articles/business-automation-nigeria-smes.html
 - https://victor-portfolio-btz.pages.dev/articles/startup-idea-to-mvp.html
+
+- CV download: https://victor-portfolio-btz.pages.dev/cv.html (Web App Developer CV + WordPress & Support CV)
+- GitHub: https://github.com/Torphic10
